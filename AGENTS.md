@@ -23,7 +23,6 @@ This is a DDD-oriented base library with these core abstractions:
 
 - XML documentation (`///`) on all public members with `<summary>`, `<param>`, `<returns>`, `<typeparam>` tags
 - Organize class internals with `#region` blocks (Fields, Constructors, Methods, etc.)
-- Constants use `UPPER_SNAKE_CASE`
 - Private fields use `camelCase` (no underscore prefix)
 - Use `virtual` for overridable base class methods, `protected` for base class internals
 - Null-guard with throw expressions: `param ?? throw new ArgumentNullException(nameof(param))`
