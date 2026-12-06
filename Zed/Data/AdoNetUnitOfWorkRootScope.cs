@@ -36,6 +36,8 @@ namespace Zed.Data {
                 DbConnectionFactory.Open();
             }
 
+            // The root scope starts a new unit of work, so an earlier nested rollback no longer applies.
+            ClearRolledBackMark();
             base.BeginTransaction();
         }
 

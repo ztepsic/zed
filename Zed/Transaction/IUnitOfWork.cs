@@ -13,6 +13,13 @@ namespace Zed.Transaction {
     /// Where IUnitOfWork is called IUnitOfWorkScope in the article.
     /// The unit of work pattern coordinates the writing out of changes and resolves concurrency problems.
     /// Use <see cref="IUnitOfWorkManager"/> to handle the coordination of multiple nested or sequential units of work.
+    /// <para>
+    /// Nested scopes: only the scope that owns the transaction commits it, and a nested scope's
+    /// <see cref="Commit"/> leaves the decision to that scope. A nested scope's <see cref="Rollback"/> rolls back
+    /// the whole unit of work at once. After that the owning scope's <see cref="Commit"/> throws
+    /// <see cref="InvalidOperationException"/> instead of committing, and a new nested scope can't begin.
+    /// A nested scope disposed without a commit or a rollback changes nothing.
+    /// </para>
     /// </remarks>
     public interface IUnitOfWork : IDisposable, IAsyncDisposable {
         /// <summary>
@@ -34,10 +41,11 @@ namespace Zed.Transaction {
         /// <summary>
         /// Commits transaction
         /// </summary>
+        /// <exception cref="InvalidOperationException">Thrown by the scope that owns the transaction when a nested scope has rolled back the unit of work.</exception>
         void Commit();
 
         /// <summary>
-        /// Rollbacks transaction
+        /// Rollbacks transaction. In a nested scope, rolls back the whole unit of work.
         /// </summary>
         void Rollback();
 
