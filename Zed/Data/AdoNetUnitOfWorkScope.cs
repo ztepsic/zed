@@ -204,7 +204,11 @@ namespace Zed.Data {
             }
         }
 
-        private void MarkRolledBack() => rolledBackUnitsOfWork.AddOrUpdate(DbConnection, RolledBackMark);
+        private void MarkRolledBack() {
+            if (DbConnection != null) {
+                rolledBackUnitsOfWork.AddOrUpdate(DbConnection, RolledBackMark);
+            }
+        }
 
         /// <summary>
         /// This is the asynchronous version of <see cref="Rollback"/>.

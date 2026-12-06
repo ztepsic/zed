@@ -99,6 +99,32 @@ namespace Zed.Tests.Data {
         }
 
         [Fact]
+        public async Task StartAsync_WithoutImplicitTransactions_TransactionStarted() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+
+            // Act
+            await using var unitOfWorkScope = await unitOfWork.StartAsync();
+
+            // Assert
+            Assert.True(unitOfWorkScope.IsTransactionActive);
+        }
+
+        [Fact]
+        public async Task StartAsync_SecondCallWhileFirstUoWIsStillActive_CreatesDependentUnitOfWorkScope() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+
+            // Act
+            await using var unitOfWorkRootScope = await unitOfWork.StartAsync();
+            await using var unitOfWorkScope = await unitOfWork.StartAsync();
+
+            // Assert
+            Assert.Equal("AdoNetUnitOfWorkRootScope", unitOfWorkRootScope.GetType().Name);
+            Assert.Equal("AdoNetUnitOfWorkScope", unitOfWorkScope.GetType().Name);
+        }
+
+        [Fact]
         public void Start_CalledBeginTransactionOnUnitOfWorkScope_NoEffects() {
             // Arrange
             var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
