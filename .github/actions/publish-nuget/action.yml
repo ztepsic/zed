@@ -26,7 +26,7 @@ runs:
   steps:
     # Download the NuGet package created in the previous job
     - name: Download NuGet package
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       if: inputs.tag == ''
       with:
         name: nuget
@@ -40,7 +40,7 @@ runs:
         GH_TOKEN: ${{github.token}}
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v5
+      uses: actions/setup-dotnet@v6
       with:
         dotnet-version: ${{inputs.dotnet-version}}
         #cache: true
