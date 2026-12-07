@@ -97,9 +97,8 @@ namespace Zed.Data {
                 ? rootScopeFactory()
                 : dependentScopeFactory();
 
-            if (IsImplicitTransactionsEnabled) {
-                await scope.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
-            }
+            await scope.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
+
             return scope;
         }
 

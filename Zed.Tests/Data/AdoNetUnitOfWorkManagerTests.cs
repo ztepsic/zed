@@ -1,8 +1,10 @@
 ﻿using Moq;
 using Moq.Protected;
+using System;
 using System.Data;
 using System.Data.Common;
 using System.Data.SQLite;
+using System.Threading.Tasks;
 using Xunit;
 using Zed.Data;
 using Zed.Transaction;
@@ -94,6 +96,32 @@ namespace Zed.Tests.Data {
 
             // Assert
             Assert.True(unitOfWorkScope.IsTransactionActive);
+        }
+
+        [Fact]
+        public async Task StartAsync_WithoutImplicitTransactions_TransactionStarted() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+
+            // Act
+            await using var unitOfWorkScope = await unitOfWork.StartAsync();
+
+            // Assert
+            Assert.True(unitOfWorkScope.IsTransactionActive);
+        }
+
+        [Fact]
+        public async Task StartAsync_SecondCallWhileFirstUoWIsStillActive_CreatesDependentUnitOfWorkScope() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+
+            // Act
+            await using var unitOfWorkRootScope = await unitOfWork.StartAsync();
+            await using var unitOfWorkScope = await unitOfWork.StartAsync();
+
+            // Assert
+            Assert.Equal("AdoNetUnitOfWorkRootScope", unitOfWorkRootScope.GetType().Name);
+            Assert.Equal("AdoNetUnitOfWorkScope", unitOfWorkScope.GetType().Name);
         }
 
         [Fact]
@@ -301,6 +329,105 @@ namespace Zed.Tests.Data {
             // Assert
             Assert.False(unitOfWorkScope.IsTransactionActive);
             Assert.Null(connectionFactory.GetCurrentConnection());
+        }
+
+        [Fact]
+        public void Rollback_NestedScope_RollsBackWholeUnitOfWorkAndRootCommitThrows() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+            using var rootScope = unitOfWork.Start();
+
+            // Act
+            using (var nestedScope = unitOfWork.Start()) {
+                nestedScope.Rollback();
+            }
+
+            // Assert
+            Assert.False(rootScope.IsTransactionActive);
+            Assert.Throws<InvalidOperationException>(() => rootScope.Commit());
+        }
+
+        [Fact]
+        public async Task RollbackAsync_NestedScope_RollsBackWholeUnitOfWorkAndRootCommitThrows() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory, true);
+            await using var rootScope = await unitOfWork.StartAsync();
+
+            // Act
+            await using (var nestedScope = await unitOfWork.StartAsync()) {
+                await nestedScope.RollbackAsync();
+            }
+
+            // Assert
+            Assert.False(rootScope.IsTransactionActive);
+            await Assert.ThrowsAsync<InvalidOperationException>(() => rootScope.CommitAsync());
+        }
+
+        [Fact]
+        public void Commit_RootAfterNestedRollbackWithImplicitTransactions_ThrowsAndStartsNewTransaction() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory, true);
+            using var rootScope = unitOfWork.Start();
+
+            using (var nestedScope = unitOfWork.Start()) {
+                nestedScope.Rollback();
+            }
+
+            // Act
+            Assert.Throws<InvalidOperationException>(() => rootScope.Commit());
+
+            // Assert
+            Assert.True(rootScope.IsTransactionActive);
+            rootScope.Commit();
+        }
+
+        [Fact]
+        public void Start_NestedScopeAfterNestedRollback_Throws() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+            using var rootScope = unitOfWork.Start();
+
+            using (var nestedScope = unitOfWork.Start()) {
+                nestedScope.Rollback();
+            }
+
+            // Act & Assert
+            Assert.Throws<InvalidOperationException>(() => unitOfWork.Start());
+        }
+
+        [Fact]
+        public void Dispose_NestedScopeWithoutCommit_RootCommitSucceeds() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+            using var rootScope = unitOfWork.Start();
+
+            // Act
+            using (var nestedScope = unitOfWork.Start()) {
+            }
+
+            // Assert
+            Assert.True(rootScope.IsTransactionActive);
+            rootScope.Commit();
+            Assert.False(rootScope.IsTransactionActive);
+        }
+
+        [Fact]
+        public void Start_UnitOfWorkAfterRolledBackUnitOfWork_CommitSucceeds() {
+            // Arrange
+            var unitOfWork = new AdoNetUnitOfWorkManager(connectionFactory);
+            using (var rootScope = unitOfWork.Start()) {
+                using (var nestedScope = unitOfWork.Start()) {
+                    nestedScope.Rollback();
+                }
+            }
+
+            // Act
+            using var nextRootScope = unitOfWork.Start();
+            nextRootScope.Commit();
+
+            // Assert
+            Assert.Equal("AdoNetUnitOfWorkRootScope", nextRootScope.GetType().Name);
+            Assert.False(nextRootScope.IsTransactionActive);
         }
 
         [Fact]
