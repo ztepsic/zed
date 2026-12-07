@@ -61,6 +61,14 @@ namespace Zed.Errors {
             Metadata.Add(CodeMetadataKey, code);
         }
 
+        /// <summary>
+        /// Initializes a new instance of <see cref="AppError"/> with a message and no error code, for derived
+        /// errors whose type already says what went wrong.
+        /// </summary>
+        /// <param name="message">The error message.</param>
+        protected AppError(string message) : base(message) {
+        }
+
         #endregion
 
     }
