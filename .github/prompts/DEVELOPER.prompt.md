@@ -168,8 +168,8 @@ dotnet build
 # Run tests
 dotnet test
 
-# Run tests with coverage
-dotnet test /p:CollectCoverage=true
+# Run tests with coverage (coverlet.MTP)
+dotnet test --coverlet --coverlet-output-format cobertura
 ```
 
 ### 6. Use OpenSpec to Track Changes and Tasks

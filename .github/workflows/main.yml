@@ -89,16 +89,17 @@ jobs:
           dotnet-version: ${{env.DOTNET_VERSION}}
           #cache: true
 
+      # dotnet test runs in Microsoft.Testing.Platform mode (global.json), so reports and coverage
+      # come from xunit.v3 and coverlet.MTP switches instead of VSTest loggers and coverlet.msbuild.
       - name: Run tests
         run: |
           dotnet test \
             --configuration Release \
-            --logger "trx" \
             --results-directory "TestResults" \
-            --logger:"junit;LogFilePath=../TestResults/{assembly}_junit.test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose" \
-            -p:CollectCoverage=true \
-            -p:CoverletOutput="../TestResults/" \
-            -p:CoverletOutputFormat=\"json,cobertura,opencover\"
+            --report-xunit-trx \
+            --report-xunit-junit \
+            --coverlet \
+            --coverlet-output-format json cobertura opencover
 
       - name: Upload test results
         uses: actions/upload-artifact@v7

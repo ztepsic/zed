@@ -1,5 +1,5 @@
 - Build: dotnet build
 - Test: dotnet test
-- Coverage: dotnet test /p:CollectCoverage=true
+- Coverage: dotnet test --coverlet --coverlet-output-format cobertura (Microsoft.Testing.Platform mode, see global.json)
 - Solution file: Zed.slnx
-- Useful Windows shell commands in this environment: git status, git diff, rg, Get-ChildItem, Get-Content, dotnet test .\\Zed.Tests\\Zed.Tests.csproj
+- Useful Windows shell commands in this environment: git status, git diff, rg, Get-ChildItem, Get-Content, dotnet test --project .\\Zed.Tests\\Zed.Tests.csproj
