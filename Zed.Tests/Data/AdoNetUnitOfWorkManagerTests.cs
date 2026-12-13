@@ -269,6 +269,9 @@ namespace Zed.Tests.Data {
                 .Setup(x => x.State)
                 .Returns(ConnectionState.Closed);
 
+            // The finalizer calls Dispose(false) on the GC thread, where a strict mock's exception crashes the test process.
+            connectionMock.Protected().Setup("Dispose", ItExpr.IsAny<bool>());
+
             var connectionFactoryMock = new Mock<IDbConnectionFactory>();
             connectionFactoryMock
                 .Setup(x => x.GetCurrentConnection())
@@ -441,6 +444,9 @@ namespace Zed.Tests.Data {
                 .Setup<DbTransaction>("BeginDbTransaction", IsolationLevel.Unspecified)
                 .Returns(transactionMock.Object);
             connectionMock.Setup(x => x.State).Returns(ConnectionState.Closed);
+
+            // The finalizer calls Dispose(false) on the GC thread, where a strict mock's exception crashes the test process.
+            connectionMock.Protected().Setup("Dispose", ItExpr.IsAny<bool>());
 
             Mock<IDbConnectionFactory> connectionFactoryMock = new Mock<IDbConnectionFactory>();
             connectionFactoryMock.Setup(x => x.GetCurrentConnection()).Returns(connectionMock.Object);
