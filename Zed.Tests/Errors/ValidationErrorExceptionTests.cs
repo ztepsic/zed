@@ -1,15 +1,12 @@
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using Xunit;
 using Zed.Errors;
 
-namespace Zed.Tests.Errors
-{
-    public class ValidationErrorExceptionTests
-    {
+namespace Zed.Tests.Errors {
+    public class ValidationErrorExceptionTests {
 
         [Theory, AutoData]
-        public void Ctor_WithValidationError_SetsValidationErrorProperty(string propertyName, string message)
-        {
+        public void CtorWithValidationErrorSetsValidationErrorProperty(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 
@@ -21,8 +18,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithValidationError_ErrorPropertyReturnsValidationError(string propertyName, string message)
-        {
+        public void Ctor_WithValidationError_ErrorPropertyReturnsValidationError(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 
@@ -34,8 +30,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithValidationError_MessageMatchesValidationErrorMessage(string propertyName, string message)
-        {
+        public void Ctor_WithValidationError_MessageMatchesValidationErrorMessage(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 
@@ -47,8 +42,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ValidationErrorException_IsBaseClassErrorException(string propertyName, string message)
-        {
+        public void ValidationErrorException_IsBaseClassErrorException(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 

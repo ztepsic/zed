@@ -1,24 +1,20 @@
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using FluentResults;
 using System;
 using Xunit;
 using Zed.Errors;
 using Zed.Test.Xunit;
 
-namespace Zed.Tests.Errors
-{
-    public class AppErrorTests
-    {
+namespace Zed.Tests.Errors {
+    public class AppErrorTests {
 
         [Fact]
-        public void CodeMetadataKey_IsExpectedConstant()
-        {
+        public void CodeMetadataKey_IsExpectedConstant() {
             Assert.Equal("Code", AppError.CodeMetadataKey);
         }
 
         [Theory, AutoData]
-        public void Ctor_WithCode_SetsCodeProperty(int code)
-        {
+        public void Ctor_WithCode_SetsCodeProperty(int code) {
             // Act
             var error = new AppError(code);
 
@@ -27,8 +23,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithCode_MessageIsNull(int code)
-        {
+        public void Ctor_WithCode_MessageIsNull(int code) {
             // Act
             var error = new AppError(code);
 
@@ -37,8 +32,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithCodeAndMessage_SetsCodeProperty(int code, string message)
-        {
+        public void Ctor_WithCodeAndMessage_SetsCodeProperty(int code, string message) {
             // Act
             var error = new AppError(code, message);
 
@@ -47,8 +41,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithCodeAndMessage_SetsMessageProperty(int code, string message)
-        {
+        public void Ctor_WithCodeAndMessage_SetsMessageProperty(int code, string message) {
             // Act
             var error = new AppError(code, message);
 
@@ -57,8 +50,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoMockData]
-        public void Ctor_WithCodeMessageAndIError_SetsCodeProperty(int code, string message, IError causedBy)
-        {
+        public void Ctor_WithCodeMessageAndIError_SetsCodeProperty(int code, string message, IError causedBy) {
             // Act
             var error = new AppError(code, message, causedBy);
 
@@ -67,8 +59,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoMockData]
-        public void Ctor_WithCodeMessageAndIError_SetsMessageProperty(int code, string message, IError causedBy)
-        {
+        public void Ctor_WithCodeMessageAndIError_SetsMessageProperty(int code, string message, IError causedBy) {
             // Act
             var error = new AppError(code, message, causedBy);
 
@@ -77,8 +68,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoMockData]
-        public void Ctor_WithCodeMessageAndIError_ReasonsContainsCausedBy(int code, string message, IError causedBy)
-        {
+        public void Ctor_WithCodeMessageAndIError_ReasonsContainsCausedBy(int code, string message, IError causedBy) {
             // Act
             var error = new AppError(code, message, causedBy);
 
@@ -87,8 +77,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithCodeMessageAndException_SetsCodeProperty(int code, string message, Exception causedBy)
-        {
+        public void Ctor_WithCodeMessageAndException_SetsCodeProperty(int code, string message, Exception causedBy) {
             // Act
             var error = new AppError(code, message, causedBy);
 
@@ -97,8 +86,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithCodeMessageAndException_SetsMessageProperty(int code, string message, Exception causedBy)
-        {
+        public void Ctor_WithCodeMessageAndException_SetsMessageProperty(int code, string message, Exception causedBy) {
             // Act
             var error = new AppError(code, message, causedBy);
 
@@ -107,8 +95,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithCodeMessageAndException_ReasonsContainsExceptionalError(int code, string message, Exception causedBy)
-        {
+        public void Ctor_WithCodeMessageAndException_ReasonsContainsExceptionalError(int code, string message, Exception causedBy) {
             // Act
             var error = new AppError(code, message, causedBy);
 

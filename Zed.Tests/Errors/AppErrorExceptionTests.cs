@@ -1,15 +1,12 @@
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using Xunit;
 using Zed.Errors;
 
-namespace Zed.Tests.Errors
-{
-    public class AppErrorExceptionTests
-    {
+namespace Zed.Tests.Errors {
+    public class AppErrorExceptionTests {
 
         [Theory, AutoData]
-        public void Ctor_WithAppError_SetsAppErrorProperty(int code, string message)
-        {
+        public void Ctor_WithAppError_SetsAppErrorProperty(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 
@@ -21,8 +18,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithAppError_ErrorPropertyReturnsAppError(int code, string message)
-        {
+        public void Ctor_WithAppError_ErrorPropertyReturnsAppError(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 
@@ -34,8 +30,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithAppError_MessageMatchesAppErrorMessage(int code, string message)
-        {
+        public void Ctor_WithAppError_MessageMatchesAppErrorMessage(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 
@@ -47,8 +42,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void AppError_IsBaseClassErrorException(int code, string message)
-        {
+        public void AppError_IsBaseClassErrorException(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 

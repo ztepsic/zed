@@ -1,16 +1,13 @@
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using System.Net;
 using Xunit;
 using Zed.Errors;
 
-namespace Zed.Tests.Errors
-{
-    public class HttpStatusCodeAppErrorTests
-    {
+namespace Zed.Tests.Errors {
+    public class HttpStatusCodeAppErrorTests {
 
         [Theory, AutoData]
-        public void Ctor_WithHttpStatusCode_SetsHttpStatusCodeProperty(string message)
-        {
+        public void Ctor_WithHttpStatusCode_SetsHttpStatusCodeProperty(string message) {
             // Act
             var error = new HttpStatusCodeAppError(HttpStatusCode.BadRequest, message);
 
@@ -19,8 +16,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithHttpStatusCode_SetsCodeProperty(string message)
-        {
+        public void Ctor_WithHttpStatusCode_SetsCodeProperty(string message) {
             // Act
             var error = new HttpStatusCodeAppError(HttpStatusCode.NotFound, message);
 
@@ -29,8 +25,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithHttpStatusCodeAndMessage_SetsMessageProperty(string message)
-        {
+        public void Ctor_WithHttpStatusCodeAndMessage_SetsMessageProperty(string message) {
             // Act
             var error = new HttpStatusCodeAppError(HttpStatusCode.BadRequest, message);
 
@@ -39,8 +34,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void Ctor_WithHttpStatusCodeOnly_SetsHttpStatusCodeProperty()
-        {
+        public void Ctor_WithHttpStatusCodeOnly_SetsHttpStatusCodeProperty() {
             // Act
             var error = new HttpStatusCodeAppError(HttpStatusCode.InternalServerError);
 
@@ -49,8 +43,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void Ctor_WithHttpStatusCodeOnly_MessageIsNull()
-        {
+        public void Ctor_WithHttpStatusCodeOnly_MessageIsNull() {
             // Act
             var error = new HttpStatusCodeAppError(HttpStatusCode.InternalServerError);
 
@@ -59,8 +52,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithHttpStatusCodeMessageAndException_SetsHttpStatusCodeProperty(string message, System.Exception causedBy)
-        {
+        public void Ctor_WithHttpStatusCodeMessageAndException_SetsHttpStatusCodeProperty(string message, System.Exception causedBy) {
             // Act
             var error = new HttpStatusCodeAppError(HttpStatusCode.InternalServerError, message, causedBy);
 
@@ -69,8 +61,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void BadRequest_ReturnsErrorWithBadRequestStatusCode(string message)
-        {
+        public void BadRequest_ReturnsErrorWithBadRequestStatusCode(string message) {
             // Act
             var error = HttpStatusCodeAppError.BadRequest(message);
 
@@ -80,8 +71,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Unauthorized_ReturnsErrorWithUnauthorizedStatusCode(string message)
-        {
+        public void Unauthorized_ReturnsErrorWithUnauthorizedStatusCode(string message) {
             // Act
             var error = HttpStatusCodeAppError.Unauthorized(message);
 
@@ -91,8 +81,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Forbidden_ReturnsErrorWithForbiddenStatusCode(string message)
-        {
+        public void Forbidden_ReturnsErrorWithForbiddenStatusCode(string message) {
             // Act
             var error = HttpStatusCodeAppError.Forbidden(message);
 
@@ -102,8 +91,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void NotFound_ReturnsErrorWithNotFoundStatusCode(string message)
-        {
+        public void NotFound_ReturnsErrorWithNotFoundStatusCode(string message) {
             // Act
             var error = HttpStatusCodeAppError.NotFound(message);
 
@@ -113,8 +101,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Conflict_ReturnsErrorWithConflictStatusCode(string message)
-        {
+        public void Conflict_ReturnsErrorWithConflictStatusCode(string message) {
             // Act
             var error = HttpStatusCodeAppError.Conflict(message);
 
@@ -124,8 +111,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void UnprocessableEntity_ReturnsErrorWithUnprocessableEntityStatusCode(string message)
-        {
+        public void UnprocessableEntity_ReturnsErrorWithUnprocessableEntityStatusCode(string message) {
             // Act
             var error = HttpStatusCodeAppError.UnprocessableEntity(message);
 
@@ -135,8 +121,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void InternalServerError_ReturnsErrorWithInternalServerErrorStatusCode(string message)
-        {
+        public void InternalServerError_ReturnsErrorWithInternalServerErrorStatusCode(string message) {
             // Act
             var error = HttpStatusCodeAppError.InternalServerError(message);
 
@@ -146,8 +131,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void HttpStatusCodeAppError_IsAssignableFromAppError(string message)
-        {
+        public void HttpStatusCodeAppError_IsAssignableFromAppError(string message) {
             // Act
             var error = HttpStatusCodeAppError.BadRequest(message);
 

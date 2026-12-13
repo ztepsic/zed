@@ -1,22 +1,18 @@
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using FluentResults;
 using FluentValidation.Results;
 using System;
 using System.Collections.Generic;
 using Xunit;
 using Zed.Errors;
-using Zed.Test.Xunit;
 
-namespace Zed.Tests.Errors
-{
-    public class ErrorExtensionsTests
-    {
+namespace Zed.Tests.Errors {
+    public class ErrorExtensionsTests {
 
         #region ToErrorException
 
         [Theory, AutoData]
-        public void ToErrorException_WithAppError_ReturnsAppErrorException(int code, string message)
-        {
+        public void ToErrorException_WithAppError_ReturnsAppErrorException(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 
@@ -28,8 +24,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToErrorException_WithAppError_ExceptionWrapsAppError(int code, string message)
-        {
+        public void ToErrorException_WithAppError_ExceptionWrapsAppError(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 
@@ -41,8 +36,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToErrorException_WithValidationError_ReturnsValidationErrorException(string propertyName, string message)
-        {
+        public void ToErrorException_WithValidationError_ReturnsValidationErrorException(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 
@@ -54,8 +48,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToErrorException_WithValidationError_ExceptionWrapsValidationError(string propertyName, string message)
-        {
+        public void ToErrorException_WithValidationError_ExceptionWrapsValidationError(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 
@@ -67,8 +60,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToErrorException_WithGenericError_ReturnsErrorException(string message)
-        {
+        public void ToErrorException_WithGenericError_ReturnsErrorException(string message) {
             // Arrange
             var error = new Error(message);
 
@@ -80,8 +72,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void ToErrorException_WithNull_ThrowsArgumentNullException()
-        {
+        public void ToErrorException_WithNull_ThrowsArgumentNullException() {
             // Arrange
             IError error = null!;
 
@@ -94,8 +85,7 @@ namespace Zed.Tests.Errors
         #region ToAppErrorException
 
         [Theory, AutoData]
-        public void ToAppErrorException_WithAppError_ReturnsAppErrorException(int code, string message)
-        {
+        public void ToAppErrorException_WithAppError_ReturnsAppErrorException(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 
@@ -107,8 +97,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToAppErrorException_WithAppError_ExceptionWrapsAppError(int code, string message)
-        {
+        public void ToAppErrorException_WithAppError_ExceptionWrapsAppError(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
 
@@ -120,8 +109,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void ToAppErrorException_WithNull_ThrowsArgumentNullException()
-        {
+        public void ToAppErrorException_WithNull_ThrowsArgumentNullException() {
             // Arrange
             AppError appError = null!;
 
@@ -134,8 +122,7 @@ namespace Zed.Tests.Errors
         #region ToValidationErrorException
 
         [Theory, AutoData]
-        public void ToValidationErrorException_WithValidationError_ReturnsValidationErrorException(string propertyName, string message)
-        {
+        public void ToValidationErrorException_WithValidationError_ReturnsValidationErrorException(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 
@@ -147,8 +134,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToValidationErrorException_WithValidationError_ExceptionWrapsValidationError(string propertyName, string message)
-        {
+        public void ToValidationErrorException_WithValidationError_ExceptionWrapsValidationError(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
 
@@ -160,8 +146,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void ToValidationErrorException_WithNull_ThrowsArgumentNullException()
-        {
+        public void ToValidationErrorException_WithNull_ThrowsArgumentNullException() {
             // Arrange
             ValidationError validationError = null!;
 
@@ -176,8 +161,7 @@ namespace Zed.Tests.Errors
         [Theory, AutoData]
         public void ToValidationErrors_WithValidationFailures_ReturnsMatchingValidationErrors(
             string propertyName1, string errorMessage1,
-            string propertyName2, string errorMessage2)
-        {
+            string propertyName2, string errorMessage2) {
             // Arrange
             var failures = new List<ValidationFailure> {
                 new ValidationFailure(propertyName1, errorMessage1),
@@ -196,8 +180,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void ToValidationErrors_WithEmptyCollection_ReturnsEmptyList()
-        {
+        public void ToValidationErrors_WithEmptyCollection_ReturnsEmptyList() {
             // Arrange
             var failures = new List<ValidationFailure>();
 
@@ -209,8 +192,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToValidationErrors_ReturnsValidationErrorInstances(string propertyName, string errorMessage)
-        {
+        public void ToValidationErrors_ReturnsValidationErrorInstances(string propertyName, string errorMessage) {
             // Arrange
             var failures = new List<ValidationFailure> {
                 new ValidationFailure(propertyName, errorMessage)
@@ -228,8 +210,7 @@ namespace Zed.Tests.Errors
         #region ToFailResult
 
         [Theory, AutoData]
-        public void ToFailResult_WithError_ReturnsFailedResult(string message)
-        {
+        public void ToFailResult_WithError_ReturnsFailedResult(string message) {
             // Arrange
             var error = new Error(message);
 
@@ -241,8 +222,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ToFailResult_WithError_ResultContainsError(string message)
-        {
+        public void ToFailResult_WithError_ResultContainsError(string message) {
             // Arrange
             var error = new Error(message);
 
@@ -254,8 +234,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void ToFailResult_WithNull_ThrowsArgumentNullException()
-        {
+        public void ToFailResult_WithNull_ThrowsArgumentNullException() {
             // Arrange
             IError error = null!;
 
@@ -268,8 +247,7 @@ namespace Zed.Tests.Errors
         #region ThrowIfFailed
 
         [Theory, AutoData]
-        public void ThrowIfFailed_WithFailedResultContainingAppError_ThrowsAppErrorException(int code, string message)
-        {
+        public void ThrowIfFailed_WithFailedResultContainingAppError_ThrowsAppErrorException(int code, string message) {
             // Arrange
             var appError = new AppError(code, message);
             var result = Result.Fail(appError);
@@ -279,8 +257,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ThrowIfFailed_WithFailedResultContainingValidationError_ThrowsValidationErrorException(string propertyName, string message)
-        {
+        public void ThrowIfFailed_WithFailedResultContainingValidationError_ThrowsValidationErrorException(string propertyName, string message) {
             // Arrange
             var validationError = new ValidationError(propertyName, message);
             var result = Result.Fail(validationError);
@@ -290,8 +267,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void ThrowIfFailed_WithFailedResultContainingGenericError_ThrowsErrorException(string message)
-        {
+        public void ThrowIfFailed_WithFailedResultContainingGenericError_ThrowsErrorException(string message) {
             // Arrange
             var error = new Error(message);
             var result = Result.Fail(error);
@@ -301,8 +277,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void ThrowIfFailed_WithSuccessfulResult_DoesNotThrow()
-        {
+        public void ThrowIfFailed_WithSuccessfulResult_DoesNotThrow() {
             // Arrange
             var result = Result.Ok();
 
@@ -312,8 +287,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void ThrowIfFailed_WithNull_ThrowsArgumentNullException()
-        {
+        public void ThrowIfFailed_WithNull_ThrowsArgumentNullException() {
             // Arrange
             Result result = null!;
 

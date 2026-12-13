@@ -1,16 +1,13 @@
-using AutoFixture.Xunit2;
+using AutoFixture.Xunit3;
 using FluentResults;
 using Xunit;
 using Zed.Errors;
 
-namespace Zed.Tests.Errors
-{
-    public class ErrorExceptionTests
-    {
+namespace Zed.Tests.Errors {
+    public class ErrorExceptionTests {
 
         [Theory, AutoData]
-        public void Ctor_WithError_SetsErrorProperty(string message)
-        {
+        public void Ctor_WithError_SetsErrorProperty(string message) {
             // Arrange
             var error = new Error(message);
 
@@ -22,8 +19,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithError_MessageMatchesErrorMessage(string message)
-        {
+        public void Ctor_WithError_MessageMatchesErrorMessage(string message) {
             // Arrange
             var error = new Error(message);
 
@@ -35,8 +31,7 @@ namespace Zed.Tests.Errors
         }
 
         [Theory, AutoData]
-        public void Ctor_WithError_IsSystemException(string message)
-        {
+        public void Ctor_WithError_IsSystemException(string message) {
             // Arrange
             var error = new Error(message);
 
@@ -48,8 +43,7 @@ namespace Zed.Tests.Errors
         }
 
         [Fact]
-        public void Ctor_WithErrorWithEmptyMessage_MessageIsEmpty()
-        {
+        public void Ctor_WithErrorWithEmptyMessage_MessageIsEmpty() {
             // Arrange
             var error = new Error(string.Empty);
 
